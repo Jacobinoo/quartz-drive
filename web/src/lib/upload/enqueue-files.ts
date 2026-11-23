@@ -43,10 +43,10 @@ export async function enqueueFileUploads(
         if (!currentJob) continue;
 
         try {
-            const declaredFileSize = file.size + ENCRYPTION_OVERHEAD_BYTES;
-
             const parentNodeId = currentFolder.nodeId;
             const chunks = Math.ceil(file.size / (4 * 1024 * 1024)) || 1;
+            const declaredFileSize =
+                file.size + chunks * ENCRYPTION_OVERHEAD_BYTES;
 
             const sodium = await getSodium();
             const fileKey = sodium.randombytes_buf(

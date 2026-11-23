@@ -131,7 +131,7 @@ export async function registerKeyMaterial(
     // We first hash the exportKey to exactly 32 bytes (crypto_kdf_KEYBYTES)
     const exportKeyBytes =
         typeof exportKey === "string"
-            ? sodium.from_string(exportKey)
+            ? sodium.from_string(exportKey) //TODO: this is a flow, should be from_base64
             : exportKey;
     const kdfRootKey = sodium.crypto_generichash(
         sodium.crypto_kdf_KEYBYTES,

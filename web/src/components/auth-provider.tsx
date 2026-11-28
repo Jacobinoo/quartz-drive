@@ -20,7 +20,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         "/verify-email",
         "/onboarding",
     ];
-    const publicPaths = ["/terms", "/privacy"];
+    const publicPaths = ["/terms", "/privacy", "/verify"];
 
     const [isBooting, setIsBooting] = useState(true);
     const hasBooted = useRef(false);
